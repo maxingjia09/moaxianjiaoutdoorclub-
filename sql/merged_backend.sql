@@ -243,9 +243,9 @@ CREATE TABLE IF NOT EXISTS courses (
 -- =============================================
 CREATE TABLE IF NOT EXISTS userActivities (
     id INT PRIMARY KEY AUTO_INCREMENT COMMENT '记录ID',
-    userId INT NOT NULL COMMENT '用户ID',
-    activityId INT NOT NULL COMMENT '活动ID',
-    clubId INT COMMENT '俱乐部ID',
+    userId BIGINT NOT NULL COMMENT '用户ID',
+    activityId BIGINT NOT NULL COMMENT '活动ID',
+    clubId BIGINT COMMENT '俱乐部ID',
     status ENUM('pending', 'confirmed', 'in_progress', 'completed', 'cancelled') DEFAULT 'pending' COMMENT '状态',
     registrationDate TIMESTAMP DEFAULT CURRENT_TIMESTAMP COMMENT '报名日期',
     activityDate DATE COMMENT '活动日期',
