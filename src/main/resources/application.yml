@@ -1,8 +1,8 @@
 spring:
   datasource:
-    url: jdbc:mysql://127.0.0.1:3306/citywalk?useUnicode=true&characterEncoding=utf-8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    url: jdbc:mysql://127.0.0.1:3306/citywalk?useUnicode=true&characterEncoding=utf-8&useSSL=false&allowPublicKeyRetrieval=true
     username: root
-    password: 
+    password:
     driver-class-name: com.mysql.cj.jdbc.Driver
 
 mybatis-plus:
@@ -12,12 +12,20 @@ mybatis-plus:
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
 
 server:
-  port: 8080
+  port: 8121
   servlet:
-    context-path: /api
+    context-path: /
 
+# 关键：强制开启 Knife4j
+knife4j:
+  enable: true
+  production: false
+  basic:
+    enable: false
+
+# 关闭 SpringDoc 默认 UI，避免冲突
 springdoc:
   api-docs:
     enabled: true
   swagger-ui:
-    enabled: true
+    enabled: false
