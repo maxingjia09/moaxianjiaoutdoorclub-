@@ -6,15 +6,36 @@ MySQL - 8.0.44 : Database - citywalk
 
 /*!40101 SET NAMES utf8 */;
 
-/*!40101 SET SQL_MODE=''*/;
+/*!40101 SET SQL_MODE='NO_AUTO_VALUE_ON_ZERO'*/;
 
 /*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
 /*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
 /*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
 /*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
-CREATE DATABASE /*!32312 IF NOT EXISTS*/`citywalk` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
+CREATE DATABASE /*!32312 IF NOT EXISTS*/`outdoorclub` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
 
-USE `citywalk`;
+USE `outdoorclub`;
+
+-- 先禁用外键检查，避免外键约束导致的导入问题
+SET FOREIGN_KEY_CHECKS = 0;
+
+-- 删除已存在的表（按照外键依赖的逆序）
+DROP TABLE IF EXISTS payments;
+DROP TABLE IF EXISTS aiRecommendations;
+DROP TABLE IF EXISTS reviews;
+DROP TABLE IF EXISTS certificates;
+DROP TABLE IF EXISTS userCourses;
+DROP TABLE IF EXISTS userActivities;
+DROP TABLE IF EXISTS courses;
+DROP TABLE IF EXISTS clubGuides;
+DROP TABLE IF EXISTS clubHighlights;
+DROP TABLE IF EXISTS clubRoutes;
+DROP TABLE IF EXISTS clubs;
+DROP TABLE IF EXISTS activities;
+DROP TABLE IF EXISTS post_thumb;
+DROP TABLE IF EXISTS post_favour;
+DROP TABLE IF EXISTS post;
+DROP TABLE IF EXISTS `user`;
 
 /*Table structure for table `post` */
 
@@ -50,7 +71,7 @@ CREATE TABLE `post_favour` (
   PRIMARY KEY (`id`) USING BTREE,
   KEY `idx_postId` (`postId`) USING BTREE,
   KEY `idx_userId` (`userId`) USING BTREE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='帖子收藏';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC COMMENT='帖子收藏';
 
 /*Data for the table `post_favour` */
 
@@ -67,7 +88,7 @@ CREATE TABLE `post_thumb` (
   PRIMARY KEY (`id`) USING BTREE,
   KEY `idx_postId` (`postId`) USING BTREE,
   KEY `idx_userId` (`userId`) USING BTREE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci ROW_FORMAT=DYNAMIC COMMENT='帖子点赞';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci ROW_FORMAT=DYNAMIC COMMENT='帖子点赞';
 
 /*Table structure for table `user` */
 
@@ -92,7 +113,7 @@ CREATE TABLE `user` (
 
 /*Data for the table `user` */
 
-insert  into `user`(`id`,`userAccount`,`userPassword`,`unionId`,`mpOpenId`,`userName`,`userAvatar`,`userProfile`,`userRole`,`createTime`,`updateTime`,`isDelete`) values 
+INSERT INTO `user`(`id`,`userAccount`,`userPassword`,`unionId`,`mpOpenId`,`userName`,`userAvatar`,`userProfile`,`userRole`,`createTime`,`updateTime`,`isDelete`) VALUES 
 (1935152147047858177,'zhangsan','b03d227f78c0c79334fca76e7b8eb46a',NULL,NULL,'张三',NULL,NULL,'admin','2025-06-18 09:46:39','2025-06-27 14:03:30',0),
 (1938481258256347138,'zhangsan1','b03d227f78c0c79334fca76e7b8eb46a',NULL,NULL,'222222222222','',NULL,'user','2025-06-27 14:15:21','2025-06-27 14:16:22',0),
 (1938481322349506561,'zhangsan1','b03d227f78c0c79334fca76e7b8eb46a',NULL,NULL,'111','',NULL,'user','2025-06-27 14:15:37','2025-06-27 14:17:12',1),
@@ -118,7 +139,7 @@ CREATE TABLE IF NOT EXISTS activities (
     type ENUM('hiking', 'climbing', 'cycling', 'camping', 'mountain') NOT NULL COMMENT '活动类型',
     location VARCHAR(200) NOT NULL COMMENT '活动地点',
     description TEXT COMMENT '活动描述',
-    difficulty ENUM('初级', '中等', '较高', '高', '困难') COMMENT '难度等级',
+    difficulty ENUM('beginner', 'intermediate', 'advanced', 'expert', 'extreme') COMMENT '难度等级',
     duration VARCHAR(50) COMMENT '活动时长',
     altitude VARCHAR(50) COMMENT '海拔（仅雪山攀登）',
     height VARCHAR(50) COMMENT '高度（仅攀岩）',
@@ -167,7 +188,7 @@ CREATE TABLE IF NOT EXISTS clubRoutes (
     name VARCHAR(100) NOT NULL COMMENT '路线名称',
     price DECIMAL(10,2) NOT NULL COMMENT '价格',
     description TEXT COMMENT '路线描述',
-    difficulty ENUM('初级', '中等', '较高', '高', '困难') COMMENT '难度等级',
+    difficulty ENUM('beginner', 'intermediate', 'advanced', 'expert', 'extreme') COMMENT '难度等级',
     duration VARCHAR(50) COMMENT '活动时长',
     location VARCHAR(200) COMMENT '路线地点',
     image VARCHAR(500) COMMENT '路线图片URL',
@@ -222,7 +243,7 @@ CREATE TABLE IF NOT EXISTS courses (
     image VARCHAR(500) COMMENT '课程图片URL',
     shortDescription VARCHAR(500) COMMENT '简短描述',
     detailedDescription TEXT COMMENT '详细描述',
-    difficulty ENUM('初级', '中级', '高级') COMMENT '难度等级',
+    difficulty ENUM('beginner', 'intermediate', 'advanced') COMMENT '难度等级',
     duration VARCHAR(50) COMMENT '课程时长',
     prerequisites VARCHAR(200) COMMENT '前置要求',
     targetAudience VARCHAR(200) COMMENT '目标人群',
@@ -378,3 +399,6 @@ CREATE TABLE IF NOT EXISTS payments (
 /*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
 /*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
+
+-- 恢复外键检查
+SET FOREIGN_KEY_CHECKS = 1;

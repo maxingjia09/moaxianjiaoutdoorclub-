@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.outdoorclub.mapper.ClubroutesMapper">
+
+    <resultMap id="BaseResultMap" type="com.outdoorclub.model.entity.Clubroutes">
+            <id property="id" column="id" />
+            <result property="clubid" column="clubId" />
+            <result property="name" column="name" />
+            <result property="price" column="price" />
+            <result property="description" column="description" />
+            <result property="difficulty" column="difficulty" />
+            <result property="duration" column="duration" />
+            <result property="location" column="location" />
+            <result property="image" column="image" />
+            <result property="status" column="status" />
+            <result property="createtime" column="createTime" />
+            <result property="updatetime" column="updateTime" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,clubId,name,price,description,difficulty,
+        duration,location,image,status,createTime,
+        updateTime
+    </sql>
+</mapper>

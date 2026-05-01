@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.outdoorclub.mapper.ClubhighlightsMapper">
+
+    <resultMap id="BaseResultMap" type="com.outdoorclub.model.entity.Clubhighlights">
+            <id property="id" column="id" />
+            <result property="clubid" column="clubId" />
+            <result property="highlighttext" column="highlightText" />
+            <result property="sortorder" column="sortOrder" />
+            <result property="createtime" column="createTime" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,clubId,highlightText,sortOrder,createTime
+    </sql>
+</mapper>
