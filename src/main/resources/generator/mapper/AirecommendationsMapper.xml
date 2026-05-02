@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="generator.mapper.AirecommendationsMapper">
+
+    <resultMap id="BaseResultMap" type="generator.domain.Airecommendations">
+            <id property="id" column="id" />
+            <result property="userid" column="userId" />
+            <result property="userinfo" column="userInfo" />
+            <result property="recommendations" column="recommendations" />
+            <result property="recommendationtype" column="recommendationType" />
+            <result property="createtime" column="createTime" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,userId,userInfo,recommendations,recommendationType,createTime
+    </sql>
+</mapper>

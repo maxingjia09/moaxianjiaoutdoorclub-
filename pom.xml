@@ -48,11 +48,11 @@
             <scope>runtime</scope>
         </dependency>
 
-        <!-- Springdoc OpenAPI -->
+        <!-- Knife4j - API文档 (支持 /doc.html) -->
         <dependency>
-            <groupId>org.springdoc</groupId>
-            <artifactId>springdoc-openapi-ui</artifactId>
-            <version>1.6.15</version>
+            <groupId>com.github.xiaoymin</groupId>
+            <artifactId>knife4j-openapi3-spring-boot-starter</artifactId>
+            <version>4.3.0</version>
         </dependency>
 
         <!-- Lombok -->

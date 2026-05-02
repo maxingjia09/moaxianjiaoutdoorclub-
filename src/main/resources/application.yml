@@ -45,7 +45,7 @@ spring:
       max-file-size: 10MB
 server:
   address: 0.0.0.0
-  port: 8121
+  port: 8122
   servlet:
     context-path: /api
     # cookie 30 天过期
@@ -61,6 +61,20 @@ mybatis-plus:
       logic-delete-field: isDelete # 全局逻辑删除的实体字段名
       logic-delete-value: 1 # 逻辑已删除值（默认为 1）
       logic-not-delete-value: 0 # 逻辑未删除值（默认为 0）
+
+# Knife4j 配置
+knife4j:
+  enable: true
+  openapi:
+    title: 户外俱乐部API文档
+    description: 户外俱乐部后端接口文档
+    version: v1.0.0
+    contact:
+      name: 户外俱乐部
+      email: contact@outdoorclub.com
+    license:
+      name: Apache 2.0
+
 # 微信相关
 wx:
   # 微信公众平台
