@@ -1,4 +1,4 @@
-package generator.service;
+package com.outdoorclub.service.impl;
 
 import generator.domain.Clubhighlights;
 import com.baomidou.mybatisplus.extension.service.IService;

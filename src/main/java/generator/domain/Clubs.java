@@ -16,83 +16,68 @@ import lombok.Data;
 @Data
 public class Clubs {
     /**
-     * 俱乐部ID
+     * 
      */
     @TableId(type = IdType.AUTO)
     private Integer id;
 
     /**
-     * 俱乐部名称
+     * 
      */
     private String name;
 
     /**
-     * 俱乐部Logo URL
+     * 
      */
     private String logo;
 
     /**
-     * 俱乐部图片URL
+     * 
      */
     private String image;
 
     /**
-     * 评分
+     * 
      */
     private BigDecimal rating;
 
     /**
-     * 评价数量
+     * 
      */
     private Integer reviewcount;
 
     /**
-     * 成立时间
+     * 
      */
     private String founded;
 
     /**
-     * 经验年限
+     * 
      */
     private String experience;
 
     /**
-     * 向导数量
+     * 
      */
     private String guides;
 
     /**
-     * 俱乐部描述
+     * 
      */
     private String description;
 
     /**
-     * 联系电话
-     */
-    private String contactphone;
-
-    /**
-     * 联系邮箱
-     */
-    private String contactemail;
-
-    /**
-     * 地址
-     */
-    private String address;
-
-    /**
-     * 状态
+     * 
      */
     private Object status;
 
     /**
-     * 创建时间
+     * 
      */
     private Date createtime;
 
     /**
-     * 更新时间
+     * 
      */
     private Date updatetime;
 
@@ -118,9 +103,6 @@ public class Clubs {
             && (this.getExperience() == null ? other.getExperience() == null : this.getExperience().equals(other.getExperience()))
             && (this.getGuides() == null ? other.getGuides() == null : this.getGuides().equals(other.getGuides()))
             && (this.getDescription() == null ? other.getDescription() == null : this.getDescription().equals(other.getDescription()))
-            && (this.getContactphone() == null ? other.getContactphone() == null : this.getContactphone().equals(other.getContactphone()))
-            && (this.getContactemail() == null ? other.getContactemail() == null : this.getContactemail().equals(other.getContactemail()))
-            && (this.getAddress() == null ? other.getAddress() == null : this.getAddress().equals(other.getAddress()))
             && (this.getStatus() == null ? other.getStatus() == null : this.getStatus().equals(other.getStatus()))
             && (this.getCreatetime() == null ? other.getCreatetime() == null : this.getCreatetime().equals(other.getCreatetime()))
             && (this.getUpdatetime() == null ? other.getUpdatetime() == null : this.getUpdatetime().equals(other.getUpdatetime()));
@@ -140,9 +122,6 @@ public class Clubs {
         result = prime * result + ((getExperience() == null) ? 0 : getExperience().hashCode());
         result = prime * result + ((getGuides() == null) ? 0 : getGuides().hashCode());
         result = prime * result + ((getDescription() == null) ? 0 : getDescription().hashCode());
-        result = prime * result + ((getContactphone() == null) ? 0 : getContactphone().hashCode());
-        result = prime * result + ((getContactemail() == null) ? 0 : getContactemail().hashCode());
-        result = prime * result + ((getAddress() == null) ? 0 : getAddress().hashCode());
         result = prime * result + ((getStatus() == null) ? 0 : getStatus().hashCode());
         result = prime * result + ((getCreatetime() == null) ? 0 : getCreatetime().hashCode());
         result = prime * result + ((getUpdatetime() == null) ? 0 : getUpdatetime().hashCode());
@@ -165,9 +144,6 @@ public class Clubs {
         sb.append(", experience=").append(experience);
         sb.append(", guides=").append(guides);
         sb.append(", description=").append(description);
-        sb.append(", contactphone=").append(contactphone);
-        sb.append(", contactemail=").append(contactemail);
-        sb.append(", address=").append(address);
         sb.append(", status=").append(status);
         sb.append(", createtime=").append(createtime);
         sb.append(", updatetime=").append(updatetime);

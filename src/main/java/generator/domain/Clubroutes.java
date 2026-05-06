@@ -16,65 +16,55 @@ import lombok.Data;
 @Data
 public class Clubroutes {
     /**
-     * 路线ID
+     * 
      */
     @TableId(type = IdType.AUTO)
     private Integer id;
 
     /**
-     * 俱乐部ID
+     * 
      */
     private Integer clubid;
 
     /**
-     * 路线名称
+     * 
      */
     private String name;
 
     /**
-     * 价格
+     * 
      */
     private BigDecimal price;
 
     /**
-     * 路线描述
+     * 
      */
     private String description;
 
     /**
-     * 难度等级
+     * 
      */
     private Object difficulty;
 
     /**
-     * 活动时长
+     * 
      */
     private String duration;
 
     /**
-     * 路线地点
+     * 
      */
     private String location;
 
     /**
-     * 路线图片URL
-     */
-    private String image;
-
-    /**
-     * 状态
+     * 
      */
     private Object status;
 
     /**
-     * 创建时间
+     * 
      */
     private Date createtime;
-
-    /**
-     * 更新时间
-     */
-    private Date updatetime;
 
     @Override
     public boolean equals(Object that) {
@@ -96,10 +86,8 @@ public class Clubroutes {
             && (this.getDifficulty() == null ? other.getDifficulty() == null : this.getDifficulty().equals(other.getDifficulty()))
             && (this.getDuration() == null ? other.getDuration() == null : this.getDuration().equals(other.getDuration()))
             && (this.getLocation() == null ? other.getLocation() == null : this.getLocation().equals(other.getLocation()))
-            && (this.getImage() == null ? other.getImage() == null : this.getImage().equals(other.getImage()))
             && (this.getStatus() == null ? other.getStatus() == null : this.getStatus().equals(other.getStatus()))
-            && (this.getCreatetime() == null ? other.getCreatetime() == null : this.getCreatetime().equals(other.getCreatetime()))
-            && (this.getUpdatetime() == null ? other.getUpdatetime() == null : this.getUpdatetime().equals(other.getUpdatetime()));
+            && (this.getCreatetime() == null ? other.getCreatetime() == null : this.getCreatetime().equals(other.getCreatetime()));
     }
 
     @Override
@@ -114,10 +102,8 @@ public class Clubroutes {
         result = prime * result + ((getDifficulty() == null) ? 0 : getDifficulty().hashCode());
         result = prime * result + ((getDuration() == null) ? 0 : getDuration().hashCode());
         result = prime * result + ((getLocation() == null) ? 0 : getLocation().hashCode());
-        result = prime * result + ((getImage() == null) ? 0 : getImage().hashCode());
         result = prime * result + ((getStatus() == null) ? 0 : getStatus().hashCode());
         result = prime * result + ((getCreatetime() == null) ? 0 : getCreatetime().hashCode());
-        result = prime * result + ((getUpdatetime() == null) ? 0 : getUpdatetime().hashCode());
         return result;
     }
 
@@ -135,10 +121,8 @@ public class Clubroutes {
         sb.append(", difficulty=").append(difficulty);
         sb.append(", duration=").append(duration);
         sb.append(", location=").append(location);
-        sb.append(", image=").append(image);
         sb.append(", status=").append(status);
         sb.append(", createtime=").append(createtime);
-        sb.append(", updatetime=").append(updatetime);
         sb.append("]");
         return sb.toString();
     }

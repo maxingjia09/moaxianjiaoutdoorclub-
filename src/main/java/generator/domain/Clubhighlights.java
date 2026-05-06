@@ -15,28 +15,28 @@ import lombok.Data;
 @Data
 public class Clubhighlights {
     /**
-     * 优势ID
+     * 
      */
     @TableId(type = IdType.AUTO)
     private Integer id;
 
     /**
-     * 俱乐部ID
+     * 
      */
     private Integer clubid;
 
     /**
-     * 优势文本
+     * 
      */
     private String highlighttext;
 
     /**
-     * 排序
+     * 
      */
     private Integer sortorder;
 
     /**
-     * 创建时间
+     * 
      */
     private Date createtime;
 

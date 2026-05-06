@@ -1,4 +1,4 @@
-package generator.mapper;
+package com.outdoorclub.mapper;
 
 import generator.domain.Post;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;

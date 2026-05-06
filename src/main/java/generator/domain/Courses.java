@@ -16,85 +16,60 @@ import lombok.Data;
 @Data
 public class Courses {
     /**
-     * 课程ID
+     * 
      */
     @TableId(type = IdType.AUTO)
     private Integer id;
 
     /**
-     * 课程名称
+     * 
      */
     private String name;
 
     /**
-     * 课程图片URL
+     * 
      */
     private String image;
 
     /**
-     * 简短描述
+     * 
      */
     private String shortdescription;
 
     /**
-     * 详细描述
+     * 
      */
     private String detaileddescription;
 
     /**
-     * 难度等级
+     * 
      */
     private Object difficulty;
 
     /**
-     * 课程时长
+     * 
      */
     private String duration;
 
     /**
-     * 前置要求
-     */
-    private String prerequisites;
-
-    /**
-     * 目标人群
-     */
-    private String targetaudience;
-
-    /**
-     * 课程分类
+     * 
      */
     private String category;
 
     /**
-     * 价格
+     * 
      */
     private BigDecimal price;
 
     /**
-     * 最大参与人数
-     */
-    private Integer maxparticipants;
-
-    /**
-     * 当前参与人数
-     */
-    private Integer currentparticipants;
-
-    /**
-     * 课程状态
+     * 
      */
     private Object status;
 
     /**
-     * 创建时间
+     * 
      */
     private Date createtime;
-
-    /**
-     * 更新时间
-     */
-    private Date updatetime;
 
     @Override
     public boolean equals(Object that) {
@@ -115,15 +90,10 @@ public class Courses {
             && (this.getDetaileddescription() == null ? other.getDetaileddescription() == null : this.getDetaileddescription().equals(other.getDetaileddescription()))
             && (this.getDifficulty() == null ? other.getDifficulty() == null : this.getDifficulty().equals(other.getDifficulty()))
             && (this.getDuration() == null ? other.getDuration() == null : this.getDuration().equals(other.getDuration()))
-            && (this.getPrerequisites() == null ? other.getPrerequisites() == null : this.getPrerequisites().equals(other.getPrerequisites()))
-            && (this.getTargetaudience() == null ? other.getTargetaudience() == null : this.getTargetaudience().equals(other.getTargetaudience()))
             && (this.getCategory() == null ? other.getCategory() == null : this.getCategory().equals(other.getCategory()))
             && (this.getPrice() == null ? other.getPrice() == null : this.getPrice().equals(other.getPrice()))
-            && (this.getMaxparticipants() == null ? other.getMaxparticipants() == null : this.getMaxparticipants().equals(other.getMaxparticipants()))
-            && (this.getCurrentparticipants() == null ? other.getCurrentparticipants() == null : this.getCurrentparticipants().equals(other.getCurrentparticipants()))
             && (this.getStatus() == null ? other.getStatus() == null : this.getStatus().equals(other.getStatus()))
-            && (this.getCreatetime() == null ? other.getCreatetime() == null : this.getCreatetime().equals(other.getCreatetime()))
-            && (this.getUpdatetime() == null ? other.getUpdatetime() == null : this.getUpdatetime().equals(other.getUpdatetime()));
+            && (this.getCreatetime() == null ? other.getCreatetime() == null : this.getCreatetime().equals(other.getCreatetime()));
     }
 
     @Override
@@ -137,15 +107,10 @@ public class Courses {
         result = prime * result + ((getDetaileddescription() == null) ? 0 : getDetaileddescription().hashCode());
         result = prime * result + ((getDifficulty() == null) ? 0 : getDifficulty().hashCode());
         result = prime * result + ((getDuration() == null) ? 0 : getDuration().hashCode());
-        result = prime * result + ((getPrerequisites() == null) ? 0 : getPrerequisites().hashCode());
-        result = prime * result + ((getTargetaudience() == null) ? 0 : getTargetaudience().hashCode());
         result = prime * result + ((getCategory() == null) ? 0 : getCategory().hashCode());
         result = prime * result + ((getPrice() == null) ? 0 : getPrice().hashCode());
-        result = prime * result + ((getMaxparticipants() == null) ? 0 : getMaxparticipants().hashCode());
-        result = prime * result + ((getCurrentparticipants() == null) ? 0 : getCurrentparticipants().hashCode());
         result = prime * result + ((getStatus() == null) ? 0 : getStatus().hashCode());
         result = prime * result + ((getCreatetime() == null) ? 0 : getCreatetime().hashCode());
-        result = prime * result + ((getUpdatetime() == null) ? 0 : getUpdatetime().hashCode());
         return result;
     }
 
@@ -162,15 +127,10 @@ public class Courses {
         sb.append(", detaileddescription=").append(detaileddescription);
         sb.append(", difficulty=").append(difficulty);
         sb.append(", duration=").append(duration);
-        sb.append(", prerequisites=").append(prerequisites);
-        sb.append(", targetaudience=").append(targetaudience);
         sb.append(", category=").append(category);
         sb.append(", price=").append(price);
-        sb.append(", maxparticipants=").append(maxparticipants);
-        sb.append(", currentparticipants=").append(currentparticipants);
         sb.append(", status=").append(status);
         sb.append(", createtime=").append(createtime);
-        sb.append(", updatetime=").append(updatetime);
         sb.append("]");
         return sb.toString();
     }

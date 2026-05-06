@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
+import java.math.BigDecimal;
 import java.util.Date;
 import lombok.Data;
 
@@ -15,78 +16,73 @@ import lombok.Data;
 @Data
 public class Activities {
     /**
-     * 活动ID
+     * 
      */
     @TableId(type = IdType.AUTO)
     private Integer id;
 
     /**
-     * 活动名称
+     * 
      */
     private String name;
 
     /**
-     * 活动类型
+     * 
      */
     private Object type;
 
     /**
-     * 活动地点
+     * 
      */
     private String location;
 
     /**
-     * 活动描述
+     * 
      */
     private String description;
 
     /**
-     * 难度等级
+     * 
      */
     private Object difficulty;
 
     /**
-     * 活动时长
+     * 
      */
     private String duration;
 
     /**
-     * 海拔（仅雪山攀登）
-     */
-    private String altitude;
-
-    /**
-     * 高度（仅攀岩）
-     */
-    private String height;
-
-    /**
-     * 活动图片URL
+     * 
      */
     private String image;
 
     /**
-     * 最大参与人数
+     * 
+     */
+    private BigDecimal price;
+
+    /**
+     * 
      */
     private Integer maxparticipants;
 
     /**
-     * 当前参与人数
+     * 
      */
     private Integer currentparticipants;
 
     /**
-     * 活动状态
+     * 
      */
     private Object status;
 
     /**
-     * 创建时间
+     * 
      */
     private Date createtime;
 
     /**
-     * 更新时间
+     * 
      */
     private Date updatetime;
 
@@ -109,9 +105,8 @@ public class Activities {
             && (this.getDescription() == null ? other.getDescription() == null : this.getDescription().equals(other.getDescription()))
             && (this.getDifficulty() == null ? other.getDifficulty() == null : this.getDifficulty().equals(other.getDifficulty()))
             && (this.getDuration() == null ? other.getDuration() == null : this.getDuration().equals(other.getDuration()))
-            && (this.getAltitude() == null ? other.getAltitude() == null : this.getAltitude().equals(other.getAltitude()))
-            && (this.getHeight() == null ? other.getHeight() == null : this.getHeight().equals(other.getHeight()))
             && (this.getImage() == null ? other.getImage() == null : this.getImage().equals(other.getImage()))
+            && (this.getPrice() == null ? other.getPrice() == null : this.getPrice().equals(other.getPrice()))
             && (this.getMaxparticipants() == null ? other.getMaxparticipants() == null : this.getMaxparticipants().equals(other.getMaxparticipants()))
             && (this.getCurrentparticipants() == null ? other.getCurrentparticipants() == null : this.getCurrentparticipants().equals(other.getCurrentparticipants()))
             && (this.getStatus() == null ? other.getStatus() == null : this.getStatus().equals(other.getStatus()))
@@ -130,9 +125,8 @@ public class Activities {
         result = prime * result + ((getDescription() == null) ? 0 : getDescription().hashCode());
         result = prime * result + ((getDifficulty() == null) ? 0 : getDifficulty().hashCode());
         result = prime * result + ((getDuration() == null) ? 0 : getDuration().hashCode());
-        result = prime * result + ((getAltitude() == null) ? 0 : getAltitude().hashCode());
-        result = prime * result + ((getHeight() == null) ? 0 : getHeight().hashCode());
         result = prime * result + ((getImage() == null) ? 0 : getImage().hashCode());
+        result = prime * result + ((getPrice() == null) ? 0 : getPrice().hashCode());
         result = prime * result + ((getMaxparticipants() == null) ? 0 : getMaxparticipants().hashCode());
         result = prime * result + ((getCurrentparticipants() == null) ? 0 : getCurrentparticipants().hashCode());
         result = prime * result + ((getStatus() == null) ? 0 : getStatus().hashCode());
@@ -154,9 +148,8 @@ public class Activities {
         sb.append(", description=").append(description);
         sb.append(", difficulty=").append(difficulty);
         sb.append(", duration=").append(duration);
-        sb.append(", altitude=").append(altitude);
-        sb.append(", height=").append(height);
         sb.append(", image=").append(image);
+        sb.append(", price=").append(price);
         sb.append(", maxparticipants=").append(maxparticipants);
         sb.append(", currentparticipants=").append(currentparticipants);
         sb.append(", status=").append(status);
