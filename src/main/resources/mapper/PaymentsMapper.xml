@@ -2,24 +2,20 @@
 <!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.outdoorclub.mapper.PaymentsMapper">
+<mapper namespace="generator.mapper.PaymentsMapper">
 
-    <resultMap id="BaseResultMap" type="com.outdoorclub.model.entity.Payments">
+    <resultMap id="BaseResultMap" type="generator.domain.Payments">
             <id property="id" column="id" />
             <result property="userid" column="userId" />
             <result property="ordertype" column="orderType" />
             <result property="orderid" column="orderId" />
             <result property="amount" column="amount" />
-            <result property="paymentmethod" column="paymentMethod" />
-            <result property="transactionid" column="transactionId" />
-            <result property="status" column="status" />
-            <result property="paidat" column="paidAt" />
-            <result property="refundedat" column="refundedAt" />
+            <result property="paymentstatus" column="paymentStatus" />
             <result property="createtime" column="createTime" />
     </resultMap>
 
     <sql id="Base_Column_List">
-        id,userId,orderType,orderId,amount,paymentMethod,
-        transactionId,status,paidAt,refundedAt,createTime
+        id,userId,orderType,orderId,amount,paymentStatus,
+        createTime
     </sql>
 </mapper>

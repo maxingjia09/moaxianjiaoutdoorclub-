@@ -2,9 +2,9 @@
 <!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.outdoorclub.mapper.ClubsMapper">
+<mapper namespace="generator.mapper.ClubsMapper">
 
-    <resultMap id="BaseResultMap" type="com.outdoorclub.model.entity.Clubs">
+    <resultMap id="BaseResultMap" type="generator.domain.Clubs">
             <id property="id" column="id" />
             <result property="name" column="name" />
             <result property="logo" column="logo" />
@@ -15,9 +15,6 @@
             <result property="experience" column="experience" />
             <result property="guides" column="guides" />
             <result property="description" column="description" />
-            <result property="contactphone" column="contactPhone" />
-            <result property="contactemail" column="contactEmail" />
-            <result property="address" column="address" />
             <result property="status" column="status" />
             <result property="createtime" column="createTime" />
             <result property="updatetime" column="updateTime" />
@@ -25,7 +22,7 @@
 
     <sql id="Base_Column_List">
         id,name,logo,image,rating,reviewCount,
-        founded,experience,guides,description,contactPhone,
-        contactEmail,address,status,createTime,updateTime
+        founded,experience,guides,description,status,
+        createTime,updateTime
     </sql>
 </mapper>
