@@ -1,8 +1,13 @@
 package com.outdoorclub.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.outdoorclub.model.dto.UserLoginRequest;
+import com.outdoorclub.model.dto.UserRegisterRequest;
 import com.outdoorclub.model.entity.User;
 import com.outdoorclub.service.UserService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
@@ -15,6 +20,7 @@ import java.util.Map;
  */
 @RestController
 @RequestMapping("/user")
+@Tag(name = "用户管理", description = "用户相关接口")
 public class UserController {
 
     @Resource
@@ -23,6 +29,7 @@ public class UserController {
     /**
      * 获取所有用户列表
      */
+    @Operation(summary = "获取所有用户列表")
     @GetMapping("/list")
     public List<User> getAllUsers() {
         return userService.list();
@@ -31,39 +38,50 @@ public class UserController {
     /**
      * 根据ID获取用户详情
      */
+    @Operation(summary = "根据ID获取用户详情")
     @GetMapping("/detail/{id}")
-    public User getUserById(@PathVariable Long id) {
+    public User getUserById(
+            @Parameter(description = "用户ID", example = "1", required = true)
+            @PathVariable Long id) {
         return userService.getById(id);
     }
 
     /**
-     * 根据用户名查询用户
+     * 根据账号查询用户
      */
-    @GetMapping("/detail/username/{username}")
-    public User getUserByUsername(@PathVariable String username) {
-        return userService.getUserByUsername(username);
+    @Operation(summary = "根据账号查询用户")
+    @GetMapping("/detail/account/{userAccount}")
+    public User getUserByAccount(
+            @Parameter(description = "用户账号", example = "test@qq.com", required = true)
+            @PathVariable String userAccount) {
+        return userService.getUserByAccount(userAccount);
     }
 
     /**
      * 用户注册
      */
+    @Operation(summary = "用户注册")
     @PostMapping("/register")
-    public Map<String, Object> register(@RequestBody Map<String, String> params) {
+    public Map<String, Object> register(@RequestBody UserRegisterRequest request) {
         Map<String, Object> result = new HashMap<>();
-        String username = params.get("username");
-        String password = params.get("password");
 
-        if (username == null || password == null) {
+        if (request.getEmail() == null || request.getPassword() == null) {
             result.put("code", 400);
-            result.put("message", "用户名和密码不能为空");
+            result.put("message", "账号/邮箱和密码不能为空");
             return result;
         }
 
         try {
-            User user = userService.register(username, password);
+            User user = userService.register(request.getEmail(), request.getPassword());
             result.put("code", 200);
             result.put("message", "注册成功");
-            result.put("data", user);
+            // 返回数据时把userAccount映射为email，方便前端使用
+            Map<String, Object> userData = new HashMap<>();
+            userData.put("id", user.getId());
+            userData.put("email", user.getUserAccount()); // 映射为email
+            userData.put("username", user.getUserName());
+            userData.put("userRole", user.getUserRole());
+            result.put("data", userData);
         } catch (Exception e) {
             result.put("code", 500);
             result.put("message", e.getMessage());
@@ -74,23 +92,28 @@ public class UserController {
     /**
      * 用户登录
      */
+    @Operation(summary = "用户登录")
     @PostMapping("/login")
-    public Map<String, Object> login(@RequestBody Map<String, String> params) {
+    public Map<String, Object> login(@RequestBody UserLoginRequest request) {
         Map<String, Object> result = new HashMap<>();
-        String username = params.get("username");
-        String password = params.get("password");
 
-        if (username == null || password == null) {
+        if (request.getEmail() == null || request.getPassword() == null) {
             result.put("code", 400);
-            result.put("message", "用户名和密码不能为空");
+            result.put("message", "账号/邮箱和密码不能为空");
             return result;
         }
 
         try {
-            User user = userService.login(username, password);
+            User user = userService.login(request.getEmail(), request.getPassword());
             result.put("code", 200);
             result.put("message", "登录成功");
-            result.put("data", user);
+            // 返回数据时把userAccount映射为email，方便前端使用
+            Map<String, Object> userData = new HashMap<>();
+            userData.put("id", user.getId());
+            userData.put("email", user.getUserAccount()); // 映射为email
+            userData.put("username", user.getUserName());
+            userData.put("userRole", user.getUserRole());
+            result.put("data", userData);
         } catch (Exception e) {
             result.put("code", 500);
             result.put("message", e.getMessage());
@@ -101,6 +124,7 @@ public class UserController {
     /**
      * 创建用户
      */
+    @Operation(summary = "创建用户")
     @PostMapping("/add")
     public boolean addUser(@RequestBody User user) {
         return userService.save(user);
@@ -109,8 +133,12 @@ public class UserController {
     /**
      * 更新用户
      */
+    @Operation(summary = "更新用户")
     @PutMapping("/update/{id}")
-    public boolean updateUser(@PathVariable Long id, @RequestBody User user) {
+    public boolean updateUser(
+            @Parameter(description = "用户ID", example = "1", required = true)
+            @PathVariable Long id,
+            @RequestBody User user) {
         user.setId(id);
         return userService.updateById(user);
     }
@@ -118,14 +146,18 @@ public class UserController {
     /**
      * 删除用户
      */
+    @Operation(summary = "删除用户")
     @DeleteMapping("/delete/{id}")
-    public boolean deleteUser(@PathVariable Long id) {
+    public boolean deleteUser(
+            @Parameter(description = "用户ID", example = "1", required = true)
+            @PathVariable Long id) {
         return userService.removeById(id);
     }
 
     /**
      * 批量删除用户
      */
+    @Operation(summary = "批量删除用户")
     @DeleteMapping("/delete/batch")
     public boolean deleteUsers(@RequestBody List<Long> ids) {
         return userService.removeByIds(ids);

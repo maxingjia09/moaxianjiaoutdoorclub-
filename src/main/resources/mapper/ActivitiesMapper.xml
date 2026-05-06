@@ -15,11 +15,11 @@
             <result property="altitude" column="altitude" />
             <result property="height" column="height" />
             <result property="image" column="image" />
-            <result property="maxparticipants" column="maxParticipants" />
-            <result property="currentparticipants" column="currentParticipants" />
+            <result property="maxParticipants" column="maxParticipants" />
+            <result property="currentParticipants" column="currentParticipants" />
             <result property="status" column="status" />
-            <result property="createtime" column="createTime" />
-            <result property="updatetime" column="updateTime" />
+            <result property="createTime" column="createTime" />
+            <result property="updateTime" column="updateTime" />
     </resultMap>
 
     <sql id="Base_Column_List">

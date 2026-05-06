@@ -11,15 +11,15 @@ public interface UserService extends IService<User> {
     /**
      * 用户注册
      */
-    User register(String username, String password);
+    User register(String userAccount, String userPassword);
 
     /**
      * 用户登录
      */
-    User login(String username, String password);
+    User login(String userAccount, String userPassword);
 
     /**
-     * 根据用户名查询用户
+     * 根据账号查询用户
      */
-    User getUserByUsername(String username);
+    User getUserByAccount(String userAccount);
 }

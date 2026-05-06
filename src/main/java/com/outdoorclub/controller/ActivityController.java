@@ -1,118 +1,101 @@
 package com.outdoorclub.controller;
 
-import com.outdoorclub.model.vo.ActivityVO;
+import com.outdoorclub.model.entity.Activities;
+import com.outdoorclub.service.ActivitiesService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/activity")
+@Tag(name = "活动管理", description = "活动增删改查接口")
 public class ActivityController {
 
+    @Autowired
+    private ActivitiesService activitiesService;
+
+    @Operation(summary = "获取所有活动列表")
     @GetMapping("/list")
-    public List<ActivityVO> getAllActivities() {
-        // 模拟数据，避免数据库连接错误
-        List<ActivityVO> activities = new ArrayList<>();
-        
-        ActivityVO activity1 = new ActivityVO();
-        activity1.setId(1L);
-        activity1.setName("城市徒步探索");
-        activity1.setDescription("探索城市的历史文化，感受城市的独特魅力");
-        activity1.setImage("https://example.com/activity1.jpg");
-        activity1.setLocation("城市中心广场");
-        activity1.setType("徒步");
-        activity1.setAltitude("100");
-        activity1.setHeight("50");
-        activity1.setMaxParticipants(50);
-        activity1.setCurrentParticipants(25);
-        activity1.setStatus("active");
-        activity1.setDuration("3小时");
-        activity1.setDifficulty("简单");
-        activities.add(activity1);
-        
-        ActivityVO activity2 = new ActivityVO();
-        activity2.setId(2L);
-        activity2.setName("山地骑行");
-        activity2.setDescription("在山间小道骑行，享受大自然的美景");
-        activity2.setImage("https://example.com/activity2.jpg");
-        activity2.setLocation("郊区山地公园");
-        activity2.setType("骑行");
-        activity2.setAltitude("500");
-        activity2.setHeight("200");
-        activity2.setMaxParticipants(30);
-        activity2.setCurrentParticipants(15);
-        activity2.setStatus("active");
-        activity2.setDuration("6小时");
-        activity2.setDifficulty("中等");
-        activities.add(activity2);
-        
-        return activities;
+    public List<Activities> getAllActivities() {
+        return activitiesService.list();
     }
 
+    @Operation(summary = "根据ID获取活动详情")
     @GetMapping("/detail/{id}")
-    public ActivityVO getActivityById(@PathVariable Long id) {
-        // 模拟数据
-        ActivityVO activity = new ActivityVO();
-        activity.setId(id);
-        activity.setName("城市徒步探索");
-        activity.setDescription("探索城市的历史文化，感受城市的独特魅力");
-        activity.setImage("https://example.com/activity1.jpg");
-        activity.setLocation("城市中心广场");
-        activity.setType("徒步");
-        activity.setAltitude("100");
-        activity.setHeight("50");
-        activity.setMaxParticipants(50);
-        activity.setCurrentParticipants(25);
-        activity.setStatus("active");
-        activity.setDuration("3小时");
-        activity.setDifficulty("简单");
-        return activity;
+    public Activities getActivityById(
+            @Parameter(description = "活动ID") @PathVariable Integer id) {
+        return activitiesService.getById(id);
     }
 
+    @Operation(summary = "新增活动")
     @PostMapping("/add")
-    public ActivityVO createActivity(@RequestBody ActivityVO activityVO) {
-        // 模拟数据
-        ActivityVO activity = new ActivityVO();
-        activity.setId(3L);
-        activity.setName(activityVO.getName());
-        activity.setDescription(activityVO.getDescription());
-        activity.setImage(activityVO.getImage());
-        activity.setLocation(activityVO.getLocation());
-        activity.setType(activityVO.getType());
-        activity.setAltitude(activityVO.getAltitude());
-        activity.setHeight(activityVO.getHeight());
-        activity.setMaxParticipants(activityVO.getMaxParticipants());
-        activity.setCurrentParticipants(0);
-        activity.setStatus("active");
-        activity.setDuration(activityVO.getDuration());
-        activity.setDifficulty(activityVO.getDifficulty());
-        return activity;
+    public Map<String, Object> createActivity(@RequestBody Activities activity) {
+        Map<String, Object> result = new HashMap<>();
+        boolean saved = activitiesService.save(activity);
+        if (saved) {
+            result.put("code", 200);
+            result.put("message", "创建成功");
+            result.put("data", activity);
+        } else {
+            result.put("code", 500);
+            result.put("message", "创建失败");
+        }
+        return result;
     }
 
+    @Operation(summary = "更新活动")
     @PutMapping("/update/{id}")
-    public ActivityVO updateActivity(@PathVariable Long id, @RequestBody ActivityVO activityVO) {
-        // 模拟数据
-        ActivityVO activity = new ActivityVO();
+    public Map<String, Object> updateActivity(
+            @Parameter(description = "活动ID") @PathVariable Integer id,
+            @RequestBody Activities activity) {
+        Map<String, Object> result = new HashMap<>();
         activity.setId(id);
-        activity.setName(activityVO.getName());
-        activity.setDescription(activityVO.getDescription());
-        activity.setImage(activityVO.getImage());
-        activity.setLocation(activityVO.getLocation());
-        activity.setType(activityVO.getType());
-        activity.setAltitude(activityVO.getAltitude());
-        activity.setHeight(activityVO.getHeight());
-        activity.setMaxParticipants(activityVO.getMaxParticipants());
-        activity.setCurrentParticipants(25);
-        activity.setStatus("active");
-        activity.setDuration(activityVO.getDuration());
-        activity.setDifficulty(activityVO.getDifficulty());
-        return activity;
+        boolean updated = activitiesService.updateById(activity);
+        if (updated) {
+            result.put("code", 200);
+            result.put("message", "更新成功");
+            result.put("data", activitiesService.getById(id));
+        } else {
+            result.put("code", 500);
+            result.put("message", "更新失败");
+        }
+        return result;
     }
 
+    @Operation(summary = "删除活动")
     @DeleteMapping("/delete/{id}")
-    public void deleteActivity(@PathVariable Long id) {
-        // 模拟删除操作
+    public Map<String, Object> deleteActivity(
+            @Parameter(description = "活动ID") @PathVariable Integer id) {
+        Map<String, Object> result = new HashMap<>();
+        boolean removed = activitiesService.removeById(id);
+        if (removed) {
+            result.put("code", 200);
+            result.put("message", "删除成功");
+        } else {
+            result.put("code", 500);
+            result.put("message", "删除失败");
+        }
+        return result;
     }
 
+    @Operation(summary = "批量删除活动")
+    @DeleteMapping("/delete/batch")
+    public Map<String, Object> deleteBatch(@RequestBody List<Integer> ids) {
+        Map<String, Object> result = new HashMap<>();
+        boolean removed = activitiesService.removeByIds(ids);
+        if (removed) {
+            result.put("code", 200);
+            result.put("message", "批量删除成功");
+        } else {
+            result.put("code", 500);
+            result.put("message", "批量删除失败");
+        }
+        return result;
+    }
 }
