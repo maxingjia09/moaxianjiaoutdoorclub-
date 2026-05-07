@@ -1,6 +1,7 @@
 package com.outdoorclub.model.entity;
 
 import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import java.math.BigDecimal;
@@ -33,17 +34,19 @@ public class Courses {
     /**
      * 简短描述
      */
+    @TableField("shortDescription")
     private String shortdescription;
 
     /**
      * 详细描述
      */
+    @TableField("detailedDescription")
     private String detaileddescription;
 
     /**
-     * 难度等级
+     * 难度等级: beginner/intermediate/advanced
      */
-    private Object difficulty;
+    private String difficulty;
 
     /**
      * 课程时长
@@ -58,6 +61,7 @@ public class Courses {
     /**
      * 目标人群
      */
+    @TableField("targetAudience")
     private String targetaudience;
 
     /**
@@ -73,26 +77,30 @@ public class Courses {
     /**
      * 最大参与人数
      */
+    @TableField("maxParticipants")
     private Integer maxparticipants;
 
     /**
      * 当前参与人数
      */
+    @TableField("currentParticipants")
     private Integer currentparticipants;
 
     /**
-     * 课程状态
+     * 课程状态: draft/published/closed/cancelled
      */
-    private Object status;
+    private String status;
 
     /**
      * 创建时间
      */
+    @TableField("createTime")
     private Date createtime;
 
     /**
      * 更新时间
      */
+    @TableField("updateTime")
     private Date updatetime;
 
     @Override
