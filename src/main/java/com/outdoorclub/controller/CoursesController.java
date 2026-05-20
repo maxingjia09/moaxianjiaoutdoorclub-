@@ -91,13 +91,20 @@ public class CoursesController {
             @Parameter(description = "课程ID") @PathVariable Integer id) {
         Map<String, Object> result = new HashMap<>();
         try {
+            // 先检查记录是否存在
+            Courses existing = coursesService.getById(id);
+            if (existing == null) {
+                result.put("code", 404);
+                result.put("message", "删除失败: 课程ID " + id + " 不存在");
+                return result;
+            }
             boolean removed = coursesService.removeById(id);
             if (removed) {
                 result.put("code", 200);
                 result.put("message", "删除成功");
             } else {
                 result.put("code", 500);
-                result.put("message", "删除失败");
+                result.put("message", "删除失败: 数据库操作未生效");
             }
         } catch (Exception e) {
             result.put("code", 500);
